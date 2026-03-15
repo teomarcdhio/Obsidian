@@ -1,0 +1,30 @@
+[project]
+name = "obsidian-assistant-tool"
+version = "0.1.0"
+description = "Local utility to clean and enhance Obsidian vaults"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "beautifulsoup4>=4.12.3",
+  "fastapi>=0.116.1",
+  "httpx>=0.28.1",
+  "langchain-openai>=0.3.7",
+  "langgraph>=0.6.4",
+  "python-dotenv>=1.1.1",
+  "uvicorn[standard]>=0.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "ruff>=0.12.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+package = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
